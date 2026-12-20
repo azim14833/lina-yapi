@@ -497,7 +497,19 @@
     document.body.classList.toggle("menu-open", open);
   }
   menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
-  nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  // Menü bağlantısı: önce menüyü kapat, sonra hedefe kaydır (iOS'ta kilitli gövde bağlantı atlamasını engelliyordu)
+  nav.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    const id = (a.getAttribute("href") || "").slice(1), t = id && document.getElementById(id);
+    setMenu(false);
+    if (!t) return;
+    e.preventDefault();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const y = t.getBoundingClientRect().top + window.scrollY - (top.offsetHeight || 0) - 8;
+      window.scrollTo({ top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      history.replaceState(null, "", "#" + id);
+    }));
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("is-open")) setMenu(false); });
   matchMedia("(min-width: 901px)").addEventListener?.("change", e => { if (e.matches) setMenu(false); });
 

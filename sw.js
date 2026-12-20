@@ -1,7 +1,7 @@
 /* LİNA — çevrimdışı önbellek (service worker)
    Site kabuğu önbellekten anında açılır, arkada güncellenir.
    İçerik (content.json) her zaman önce internetten denenir. Panel hiç önbelleğe alınmaz. */
-const VER = "lina-v3";
+const VER = "lina-v4";
 const CORE = [
   "./", "index.html", "404.html", "offline.html", "site.webmanifest",
   "assets/css/fonts.css", "assets/css/site.css", "assets/js/site.js",

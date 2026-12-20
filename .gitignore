@@ -3,3 +3,6 @@ Thumbs.db
 *.bak
 *.tmp
 node_modules/
+
+# Bilgisayardaki APK projesi (imza anahtarı içerir) — GitHub’a yüklemeyin
+_apk/
