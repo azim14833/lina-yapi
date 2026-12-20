@@ -548,6 +548,8 @@
   }));
   $("#iosOk").addEventListener("click", () => { const d = $("#iosTip"); if (d.close) d.close(); else d.removeAttribute("open"); });
   window.addEventListener("appinstalled", () => installBtns.forEach(b => (b.hidden = true)));
+  // Android telefonda, uygulama içinde değilken APK bağlantısını göster
+  if (/android/i.test(navigator.userAgent) && !isApp) { const al = $("#apkLink"); if (al) al.hidden = false; }
   if ("serviceWorker" in navigator && location.protocol === "https:" && !window.Capacitor) {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
