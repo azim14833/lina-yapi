@@ -2,7 +2,12 @@
 Thumbs.db
 *.bak
 *.tmp
-node_modules/
+/node_modules/
 
-# Bilgisayardaki APK projesi (imza anahtarı içerir) — GitHub’a yüklemeyin
-_apk/
+# APK imza anahtarı — asla yüklemeyin
+_apk/android/keystore.properties
+*.keystore
+*.jks
+_apk/android/local.properties
+_apk/**/build/
+_apk/android/.gradle/

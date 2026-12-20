@@ -1,0 +1,16 @@
+{
+  "appId": "com.linayapi.app",
+  "appName": "LİNA",
+  "webDir": "www",
+  "backgroundColor": "#0F1312",
+  "appendUserAgent": "LinaApp",
+  "server": {
+    "url": "https://azim14833.github.io/lina-yapi/",
+    "androidScheme": "https",
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "backgroundColor": "#0F1312",
+    "allowMixedContent": false
+  }
+}

@@ -1,0 +1,13 @@
+﻿LİNA Android uygulaması (APK)
+==============================
+1) APK-DERLE.bat dosyasına çift tıklayın. Bitince bu klasörde LINA.apk oluşur.
+2) LINA.apk'yı telefona atın (WhatsApp/USB/Drive) ve açıp kurun.
+   Telefon "bilinmeyen kaynak" uyarısı verirse izin verin.
+
+Uygulama siteyi (https://azim14833.github.io/lina-yapi/) açar; panelden
+yaptığınız her değişiklik uygulamada da hemen görünür, yeniden APK gerekmez.
+
+ÖNEMLİ:
+- android\lina-release.keystore ve android\keystore.properties dosyalarını
+  silmeyin ve kimseyle paylaşmayın. Güncelleme APK'ları aynı anahtarla imzalanmalı.
+- Bu _apk klasörünü GitHub'a YÜKLEMEYİN (anahtar içerir).
