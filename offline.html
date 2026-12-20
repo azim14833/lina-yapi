@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0F1312"><meta name="robots" content="noindex"><title>İnternet yok · LİNA</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;background:#0F1312;color:#FBFAF7;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+.m{width:72px;height:72px;border-radius:18px;background:#F5C518;margin:0 auto 22px;display:grid;place-items:center;font:800 44px/1 "Arial Narrow",sans-serif;color:#0F1312}
+h1{font:800 2rem/1.1 "Arial Narrow",sans-serif;text-transform:uppercase;margin:0 0 8px}
+p{color:#A9AEAB;margin:0 auto 24px;max-width:22em}
+button,a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:6px;font-weight:700;font-size:1rem;border:0;cursor:pointer;text-decoration:none}
+button{background:#F5C518;color:#0F1312}a{color:#FBFAF7;border:1.5px solid #3A4240;margin-left:8px}
+</style></head>
+<body><main><div class="m">L</div><h1>İnternet bağlantısı yok</h1><p>Bağlantı gelince site kendiliğinden açılır. Acil durumda telefonla arayabilirsiniz.</p>
+<button onclick="location.reload()">Tekrar dene</button><a id="tel" href="#" hidden>Ara</a></main>
+<script>try{var c=JSON.parse(localStorage.getItem("lina-contact")||"null");if(c&&c.tel){var t=document.getElementById("tel");t.href="tel:"+c.tel;t.hidden=false;}}catch(e){}window.addEventListener("online",function(){location.reload()});</script>
+</body></html>

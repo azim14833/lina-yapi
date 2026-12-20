@@ -29,6 +29,7 @@
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"LİNA","description":"Kapı, dolap ve tesisat işleri"}</script>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash__in"><span class="splash__mark">L</span><span class="splash__name">LİNA</span><span class="splash__bar"><i></i></span><span class="splash__tag">Aydın · Efeler</span></div></div>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
 <header class="top" id="top">
@@ -47,6 +48,7 @@
       <a href="#yorumlar" data-needs="testimonials">Yorumlar</a>
       <a href="#sss" data-needs="faq">S.S.S.</a>
       <a href="#iletisim">İletişim</a>
+      <button class="nav__install" type="button" data-install hidden>Uygulamayı yükle</button>
     </nav>
     <a class="btn btn--tape top__cta" data-wa href="#iletisim"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Ölçü randevusu</span></a>
     <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menüyü aç"><span></span><span></span></button>
@@ -230,7 +232,7 @@
     </div>
     <div class="foot__base">
       <span>© <span id="year"></span> <span data-bind="brand.name">LİNA</span></span>
-      <a class="foot__admin" href="panel.html" rel="nofollow">Yönetim</a>
+      <span class="foot__base-r"><button class="foot__install" type="button" data-install hidden>📲 Uygulamayı yükle</button><a class="foot__admin" href="panel.html" rel="nofollow">Yönetim</a></span>
     </div>
   </div>
 </footer>
@@ -242,6 +244,22 @@
   <a class="mbar__btn" data-tel href="#iletisim"><svg aria-hidden="true"><use href="#i-phone"/></svg>Ara</a>
   <a class="mbar__btn mbar__btn--wa" data-wa href="#iletisim"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
 </div>
+
+<!-- Uygulama modu alt sekmeleri -->
+<nav class="apptab" id="apptab" aria-label="Uygulama menüsü" hidden>
+  <a href="#top" data-tab="top"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Ana sayfa</span></a>
+  <a href="#isler" data-tab="isler"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>İşler</span></a>
+  <a class="apptab__wa" data-wa href="#iletisim" aria-label="WhatsApp"><i><svg aria-hidden="true"><use href="#i-wa"/></svg></i></a>
+  <a href="#bolge" data-tab="bolge"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Bölge</span></a>
+  <a data-tel href="#iletisim"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>Ara</span></a>
+</nav>
+
+<!-- iPhone için yükleme yardımı -->
+<dialog class="ios" id="iosTip" aria-labelledby="iosT">
+  <p class="ios__t" id="iosT">Ana ekrana ekleyin</p>
+  <ol><li>Alttaki <b>Paylaş</b> düğmesine dokunun <span aria-hidden="true">⬆︎</span></li><li><b>Ana Ekrana Ekle</b>'yi seçin</li><li><b>Ekle</b>'ye dokunun</li></ol>
+  <button class="btn btn--ink btn--block" type="button" id="iosOk">Tamam</button>
+</dialog>
 
 <!-- Lightbox -->
 <dialog class="lb" id="lb" aria-label="İş detayı">
@@ -268,6 +286,8 @@
   <symbol id="i-cabinet" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="6" y="6" width="36" height="36"/><path d="M24 6v24M6 30h36M6 36h36"/><path d="M20 16v6M28 16v6" stroke-linecap="round"/><path d="M10 42v3M38 42v3"/></g></symbol>
   <symbol id="i-pipe" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 14h14a6 6 0 0 1 6 6v8a6 6 0 0 0 6 6h14"/><path d="M4 22h10a2 2 0 0 1 2 2v6a14 14 0 0 0 14 12h14"/><circle cx="34" cy="12" r="6"/><path d="M34 6V3M31 3h6"/></g></symbol>
   <symbol id="i-ruler" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="9" rx="1"/><rect x="13" y="4" width="7" height="5" rx="1"/><rect x="13" y="11" width="7" height="9" rx="1"/><rect x="4" y="15" width="7" height="5" rx="1"/></g></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>

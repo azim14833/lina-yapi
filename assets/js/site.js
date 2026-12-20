@@ -436,6 +436,7 @@
   }
   function renderContact() {
     const c = D.contact, tel = digits(c.phone), wa = waLink();
+    try { localStorage.setItem("lina-contact", JSON.stringify({ tel })); } catch (e) {}
     $$("[data-tel]").forEach(a => { if (tel) a.href = "tel:" + tel; else a.hidden = true; });
     $$("[data-wa]").forEach(a => { if (wa) { a.href = wa; a.target = "_blank"; a.rel = "noopener"; } });
     const ul = $("#cinfo"); ul.textContent = "";
@@ -500,6 +501,45 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("is-open")) setMenu(false); });
   matchMedia("(min-width: 901px)").addEventListener?.("change", e => { if (e.matches) setMenu(false); });
 
+  /* ---------- uygulama modu (ana ekrana eklenmiş / APK) ---------- */
+  const isApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || !!window.Capacitor || /LinaApp/.test(navigator.userAgent);
+  if (isApp) {
+    document.documentElement.classList.add("is-app");
+    $("#apptab").hidden = false;
+    const tabs = $$("#apptab [data-tab]");
+    const setTab = id => tabs.forEach(t => t.classList.toggle("is-on", t.dataset.tab === id));
+    setTab("top");
+    $('#apptab [data-tab="top"]').addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) setTab(en.target.classList.contains("hero") ? "top" : en.target.id); }), { rootMargin: "-40% 0px -55% 0px" });
+      [".hero", "#isler", "#bolge"].forEach(sel => { const n = $(sel); if (n) io.observe(n); });
+    }
+  }
+  // açılış ekranı: yalnızca uygulamada ve oturumda bir kez
+  (function splash() {
+    const sp = $("#splash");
+    let seen = false; try { seen = sessionStorage.getItem("lina-splash") === "1"; sessionStorage.setItem("lina-splash", "1"); } catch (e) {}
+    if (!isApp || seen || matchMedia("(prefers-reduced-motion: reduce)").matches) { sp.remove(); return; }
+    sp.classList.add("is-on");
+    setTimeout(() => { sp.classList.add("is-out"); setTimeout(() => sp.remove(), 500); }, 1100);
+  })();
+
+  /* ---------- yükle düğmesi (PWA) ---------- */
+  let deferred = null;
+  const installBtns = $$("[data-install]");
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; if (!isApp) installBtns.forEach(b => (b.hidden = false)); });
+  if (isIOS && !isApp) installBtns.forEach(b => (b.hidden = false));
+  installBtns.forEach(b => b.addEventListener("click", async () => {
+    if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => null); if (r && r.outcome === "accepted") installBtns.forEach(x => (x.hidden = true)); deferred = null; }
+    else if (isIOS) { const d = $("#iosTip"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+  }));
+  $("#iosOk").addEventListener("click", () => { const d = $("#iosTip"); if (d.close) d.close(); else d.removeAttribute("open"); });
+  window.addEventListener("appinstalled", () => installBtns.forEach(b => (b.hidden = true)));
+  if ("serviceWorker" in navigator && location.protocol === "https:" && !window.Capacitor) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
   // kaydırma: başlık çizgisi, mobil çubuk, aktif menü
   const top = $("#top"), mbar = $("#mbar"), fab = $("#fab"), contact = $("#iletisim");
   let ticking = false;
@@ -508,7 +548,7 @@
     const y = window.scrollY;
     top.classList.toggle("is-scrolled", y > 8);
     const cr = contact.getBoundingClientRect();
-    mbar.classList.toggle("is-on", y > 520 && cr.top > window.innerHeight * .6);
+    mbar.classList.toggle("is-on", !document.documentElement.classList.contains("is-app") && y > 520 && cr.top > window.innerHeight * .6);
     fab.classList.toggle("is-on", y > 700 && cr.top > window.innerHeight * .5);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     top.style.setProperty("--sp", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
